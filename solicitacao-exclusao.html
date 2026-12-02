@@ -1,0 +1,172 @@
+<!doctype html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="description" content="Solicite a exclusão da sua conta PresenTeia ou de dados sincronizados.">
+  <title>Exclusão de conta e dados | PresenTeia</title>
+  <style>
+    :root {
+      color-scheme: light;
+      font-family: system-ui, -apple-system, BlinkMacSystemFont, "Segoe UI", sans-serif;
+      color: #202124;
+      background: #f7f8fc;
+    }
+    * { box-sizing: border-box; }
+    body { margin: 0; line-height: 1.55; }
+    main { width: min(100% - 32px, 720px); margin: 40px auto; }
+    header, form, .notice { background: #fff; border: 1px solid #e1e4ec; border-radius: 16px; }
+    header { padding: 28px; margin-bottom: 18px; }
+    form { padding: 28px; }
+    h1 { margin: 0 0 8px; font-size: clamp(1.6rem, 5vw, 2rem); line-height: 1.2; }
+    h2 { margin: 24px 0 8px; font-size: 1.1rem; }
+    p { margin: 8px 0 14px; }
+    .muted { color: #5f6368; }
+    .notice { padding: 16px 18px; margin: 16px 0; background: #f1f5ff; border-color: #d8e2ff; }
+    fieldset { border: 0; padding: 0; margin: 0 0 22px; }
+    legend, label.field-label { display: block; font-weight: 650; margin-bottom: 10px; }
+    .option { display: flex; align-items: flex-start; gap: 10px; padding: 12px; border: 1px solid #e1e4ec; border-radius: 10px; margin: 8px 0; cursor: pointer; }
+    .option input { margin-top: 5px; accent-color: #4f46a5; }
+    .option span { display: block; }
+    .option small { display: block; color: #5f6368; margin-top: 3px; }
+    .field { margin: 18px 0; }
+    input[type="email"], textarea {
+      width: 100%; padding: 12px; border: 1px solid #9aa0a6; border-radius: 8px;
+      font: inherit; background: #fff; color: inherit;
+    }
+    textarea { min-height: 110px; resize: vertical; }
+    .check { display: flex; gap: 10px; align-items: flex-start; margin: 14px 0; }
+    .check input { margin-top: 5px; accent-color: #4f46a5; }
+    button { border: 0; border-radius: 9px; padding: 12px 18px; font: inherit; font-weight: 650; color: white; background: #4f46a5; cursor: pointer; }
+    button:hover { background: #3f378c; }
+    button:focus-visible, a:focus-visible, input:focus-visible, textarea:focus-visible { outline: 3px solid #9ba8ff; outline-offset: 2px; }
+    a { color: #40378f; }
+    .email-fallback { overflow-wrap: anywhere; }
+    footer { color: #5f6368; font-size: .9rem; padding: 18px 4px; }
+    [hidden] { display: none !important; }
+    @media (max-width: 520px) { main { margin: 16px auto; } header, form { padding: 20px; } }
+  </style>
+</head>
+<body>
+  <main>
+    <header>
+      <h1>Exclusão de conta e dados</h1>
+      <p>Use esta página para solicitar ao suporte do <strong>PresenTeia</strong> a exclusão da sua conta ou de dados específicos.</p>
+      <p class="muted">Você não precisa entrar no aplicativo para enviar a solicitação. O formulário prepara um e-mail para você revisar e enviar.</p>
+    </header>
+
+    <section class="notice" aria-labelledby="antes-de-solicitar">
+      <h2 id="antes-de-solicitar">O que será excluído</h2>
+      <p><strong>Excluir a conta:</strong> após confirmar que o pedido é do titular, o suporte removerá a conta PresenTeia vinculada ao Google e os dados sincronizados associados, incluindo pessoas, presentes e datas comemorativas salvos na nuvem.</p>
+      <p><strong>Dados que ficam no aparelho:</strong> a exclusão da conta não apaga automaticamente os dados locais. Para removê-los, limpe os dados do PresenTeia nas configurações do Android ou desinstale o app.</p>
+      <p><strong>Excluir dados específicos:</strong> informe quais registros deseja apagar e sua conta será mantida. Você também pode excluir pessoas, presentes e datas diretamente no aplicativo.</p>
+      <p>Se o Firebase exigir uma autenticação recente, talvez seja necessário entrar novamente com o Google para concluir a exclusão da conta.</p>
+    </section>
+
+    <form id="pedido-exclusao">
+      <fieldset>
+        <legend>O que você deseja solicitar?</legend>
+        <label class="option">
+          <input type="radio" name="tipo" value="conta" required>
+          <span><strong>Excluir minha conta e os dados sincronizados</strong><small>A conta PresenTeia vinculada ao Google será removida. Os dados locais no aparelho permanecem.</small></span>
+        </label>
+        <label class="option">
+          <input type="radio" name="tipo" value="dados" required>
+          <span><strong>Excluir dados específicos e manter minha conta</strong><small>Indique abaixo quais registros deseja remover.</small></span>
+        </label>
+      </fieldset>
+
+      <div class="field">
+        <label class="field-label" for="email">E-mail da conta Google vinculada</label>
+        <input id="email" name="email" type="email" autocomplete="email" required>
+      </div>
+
+      <fieldset id="dados-especificos" hidden>
+        <legend>Quais dados deseja excluir?</legend>
+        <label class="check"><input type="checkbox" name="categoria" value="Pessoas e aniversários"><span>Pessoas e aniversários</span></label>
+        <label class="check"><input type="checkbox" name="categoria" value="Ideias e registros de presentes"><span>Ideias e registros de presentes</span></label>
+        <label class="check"><input type="checkbox" name="categoria" value="Datas comemorativas"><span>Datas comemorativas</span></label>
+        <label class="check"><input type="checkbox" name="categoria" value="Todos os dados sincronizados"><span>Todos os dados sincronizados, mantendo a conta</span></label>
+      </fieldset>
+
+      <div class="field" id="detalhes-field" hidden>
+        <label class="field-label" for="detalhes">Detalhes adicionais (opcional)</label>
+        <textarea id="detalhes" name="detalhes" placeholder="Descreva os registros específicos ou inclua informações que ajudem a localizar o pedido."></textarea>
+      </div>
+
+      <label class="check" id="confirmacao-conta" hidden>
+        <input id="confirmar-conta" type="checkbox">
+        <span>Entendo que a exclusão da conta remove os dados sincronizados na nuvem, mas não apaga os dados locais deste aparelho.</span>
+      </label>
+
+      <button type="submit">Preparar e-mail de solicitação</button>
+      <p class="muted">Ao continuar, seu aplicativo de e-mail será aberto com o pedido preenchido. A solicitação só será enviada depois que você revisar e enviar a mensagem.</p>
+      <p class="email-fallback">Se o formulário não abrir seu e-mail, escreva para <a href="mailto:filmei.app.filmes@gmail.com">filmei.app.filmes@gmail.com</a> usando o e-mail associado à sua conta Google.</p>
+    </form>
+
+    <footer>
+      O suporte usará os dados enviados somente para verificar e processar a solicitação. Após a validação, o pedido será atendido em prazo razoável e a conclusão será informada por e-mail. O e-mail enviado ficará sujeito às práticas de retenção do provedor de suporte.
+    </footer>
+  </main>
+
+  <script>
+    const form = document.getElementById('pedido-exclusao');
+    const opcoesTipo = document.querySelectorAll('input[name="tipo"]');
+    const grupoDados = document.getElementById('dados-especificos');
+    const campoDetalhes = document.getElementById('detalhes-field');
+    const confirmacaoConta = document.getElementById('confirmacao-conta');
+    const confirmarConta = document.getElementById('confirmar-conta');
+
+    opcoesTipo.forEach((opcao) => opcao.addEventListener('change', () => {
+      const solicitandoDados = opcao.value === 'dados' && opcao.checked;
+      const solicitandoConta = opcao.value === 'conta' && opcao.checked;
+      grupoDados.hidden = !solicitandoDados;
+      campoDetalhes.hidden = !solicitandoDados;
+      confirmacaoConta.hidden = !solicitandoConta;
+      confirmarConta.required = solicitandoConta;
+    }));
+
+    const tipoDaUrl = new URLSearchParams(window.location.search).get('tipo');
+    if (tipoDaUrl === 'conta' || tipoDaUrl === 'dados') {
+      const opcaoInicial = document.querySelector(`input[name="tipo"][value="${tipoDaUrl}"]`);
+      opcaoInicial.checked = true;
+      opcaoInicial.dispatchEvent(new Event('change'));
+    }
+
+    form.addEventListener('submit', (evento) => {
+      evento.preventDefault();
+      const tipoSelecionado = document.querySelector('input[name="tipo"]:checked')?.value;
+      const categoriasSelecionadas = [...document.querySelectorAll('input[name="categoria"]:checked')];
+      const primeiraCategoria = document.querySelector('input[name="categoria"]');
+      primeiraCategoria.setCustomValidity(
+        tipoSelecionado === 'dados' && categoriasSelecionadas.length === 0
+          ? 'Selecione ao menos um tipo de dado para excluir.'
+          : '',
+      );
+      if (!form.reportValidity()) return;
+
+      const tipo = tipoSelecionado;
+      const email = document.getElementById('email').value.trim();
+      const categorias = categoriasSelecionadas.map((item) => item.value);
+      const detalhes = document.getElementById('detalhes').value.trim();
+      const assunto = tipo === 'conta'
+        ? 'Solicitação de exclusão de conta - PresenTeia'
+        : 'Solicitação de exclusão de dados - PresenTeia';
+      const corpo = [
+        'Olá, suporte do PresenTeia,',
+        '',
+        tipo === 'conta'
+          ? 'Solicito a exclusão da minha conta PresenTeia e dos dados sincronizados associados.'
+          : 'Solicito a exclusão dos seguintes dados, mantendo minha conta PresenTeia:',
+        ...(tipo === 'dados' ? [`Dados selecionados: ${categorias.join(', ')}`, ''] : []),
+        `E-mail da conta Google vinculada: ${email}`,
+        ...(detalhes ? [`Detalhes: ${detalhes}`] : []),
+        '',
+        'Entendo que o suporte poderá entrar em contato para validar o pedido.',
+      ].join('\n');
+
+      window.location.href = `mailto:filmei.app.filmes@gmail.com?subject=${encodeURIComponent(assunto)}&body=${encodeURIComponent(corpo)}`;
+    });
+  </script>
+</body>
+</html>
