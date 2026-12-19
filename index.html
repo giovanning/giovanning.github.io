@@ -456,19 +456,6 @@
     object-position: top;
   }
 
-  /* Galeria com 4 telas (Filmei) */
-  .screenshots-inner.four .ss-phone.main { width: 175px; height: 370px; }
-  .screenshots-inner.four .ss-phone.secondary { width: 145px; height: 310px; margin-bottom: 14px; }
-  .screenshots-inner.four .ss-phone.tertiary { width: 125px; height: 270px; margin-bottom: 28px; }
-  @media (max-width: 1400px) and (min-width: 901px) {
-    .screenshots-inner.four .ss-phone.tertiary { display: none; }
-  }
-  @media (max-width: 900px) {
-    .screenshots-inner.four .ss-phone.main { width: 175px; height: 350px; }
-    .screenshots-inner.four .ss-phone.secondary { width: 140px; height: 280px; margin-bottom: 12px; }
-    .screenshots-inner.four .ss-phone:nth-child(3) { display: none; }
-  }
-
   /* Card accents */
   .card-arkadia .app-screenshots { background: linear-gradient(135deg, #1a1030 0%, #0d0a20 100%); }
   .card-arkadia .app-tagline { color: var(--arkadia-c); }
@@ -926,8 +913,8 @@
       </a>
     </div>
     <div class="app-screenshots">
-      <div class="screenshots-inner four">
-        <button type="button" class="ss-phone secondary" aria-label="Enlarge screenshot — Filmei: home screen with popular lists">
+      <div class="screenshots-inner">
+        <button type="button" class="ss-phone tertiary" aria-label="Enlarge screenshot — Filmei: home screen with popular lists">
           <img src="assets/filmei-inicio.webp" alt="Filmei: home screen with popular lists" data-i18n-attr="alt:altFilmei1" width="720" height="1600" loading="lazy" decoding="async" />
         </button>
         <button type="button" class="ss-phone main" aria-label="Enlarge screenshot — Filmei: search for a movie and lists with the same theme">
@@ -935,9 +922,6 @@
         </button>
         <button type="button" class="ss-phone secondary" aria-label="Enlarge screenshot — Filmei: Time Travel list with watched progress">
           <img src="assets/filmei-lista.webp" alt="Filmei: Time Travel list with watched progress" data-i18n-attr="alt:altFilmei3" width="720" height="1600" loading="lazy" decoding="async" />
-        </button>
-        <button type="button" class="ss-phone tertiary" aria-label="Enlarge screenshot — Filmei: profile with hours and movies watched">
-          <img src="assets/filmei-perfil.webp" alt="Filmei: profile with hours and movies watched" data-i18n-attr="alt:altFilmei4" width="720" height="1600" loading="lazy" decoding="async" />
         </button>
       </div>
     </div>
@@ -1364,7 +1348,6 @@
     "altFilmei1": "Filmei: tela inicial com listas populares",
     "altFilmei2": "Filmei: busca por filme e listas com o mesmo tema",
     "altFilmei3": "Filmei: lista Viagens no tempo com progresso de filmes vistos",
-    "altFilmei4": "Filmei: perfil com horas e filmes assistidos",
     "altLista1": "Lista de Ouro: palavras e traduções (tela 1)",
     "altLista2": "Lista de Ouro: palavras e traduções (tela 2)",
     "altLista3": "Lista de Ouro: palavras e traduções (tela 3)",
