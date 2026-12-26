@@ -91,7 +91,8 @@
   .hero {
     min-height: 100vh;
     display: grid;
-    grid-template-columns: 1fr 1fr;
+    grid-template-columns: repeat(2, minmax(0, 1fr));
+    column-gap: 48px;
     align-items: center;
     padding: 0 80px;
     position: relative;
@@ -136,7 +137,8 @@
 
   .hero-name {
     font-family: 'Cormorant Garamond', serif;
-    font-size: clamp(52px, 6vw, 88px);
+    /* Cresce junto com a coluna, para "Desenvolvedor Mobile" caber em uma linha */
+    font-size: clamp(40px, calc(6.4vw - 14px), 88px);
     font-weight: 600;
     line-height: 0.95;
     letter-spacing: -0.02em;
@@ -219,7 +221,7 @@
     align-items: center;
     justify-content: center;
     min-height: 420px;
-    padding: 40px 24px;
+    padding: 40px 0;
   }
 
   .hero-projects {
@@ -227,7 +229,6 @@
     display: grid;
     grid-template-columns: repeat(2, minmax(0, 1fr));
     gap: 16px;
-    transform: translateX(-28px);
   }
 
   .hero-project-link {
@@ -697,6 +698,10 @@
   }
 
   /* ---- RESPONSIVE ---- */
+  @media (min-width: 901px) and (max-width: 1180px) {
+    .hero-projects { grid-template-columns: 1fr; max-width: 380px; }
+  }
+
   @media (max-width: 900px) {
     .hero { grid-template-columns: 1fr; padding: 60px 24px; min-height: auto; padding-top: 100px; }   
     .apps-section { padding: 80px 24px; }
@@ -704,7 +709,7 @@
     .app-card.reverse { direction: ltr; }
     .app-info { padding: 40px 28px; }
     .hero-right { margin-top: 16px; min-height: auto; padding: 16px 0 64px; }
-    .hero-projects { transform: none; }
+    .hero-name { font-size: 52px; }
     .app-screenshots { min-height: 420px; padding: 20px 10px; }
     .ss-phone.main { width: 175px; height: 350px; }
     .ss-phone.secondary { width: 140px; height: 280px; margin-bottom: 12px; }
@@ -732,6 +737,10 @@
       transition-duration: 0.01ms !important;
     }
     .js .app-card.reveal-pending { opacity: 1; transform: none; }
+  }
+
+  @media (max-width: 520px) {
+    .hero-projects { grid-template-columns: 1fr; }
   }
 
   @media (max-width: 380px) {
