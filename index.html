@@ -553,6 +553,34 @@
     color: var(--text);
   }
 
+  /* ---- GITHUB ---- */
+  .gh-stats { display: flex; flex-direction: column; justify-content: space-between; gap: 28px; }
+  .gh-stat { display: flex; align-items: baseline; gap: 18px; }
+  .gh-stat dd {
+    order: -1;
+    min-width: 104px;
+    font-family: 'Cormorant Garamond', serif;
+    font-size: 56px;
+    font-weight: 600;
+    line-height: 1;
+    font-variant-numeric: lining-nums;
+  }
+  .gh-stat dt { font-size: 15px; line-height: 1.5; color: var(--muted); }
+  .gh-calendar {
+    display: grid;
+    grid-template-rows: repeat(7, auto);
+    grid-auto-flow: column;
+    grid-auto-columns: minmax(0, 1fr);
+    gap: 5px;
+    max-width: 480px;
+  }
+  .gh-day { aspect-ratio: 1; border-radius: 4px; background: var(--border); }
+  .gh-day[data-level="1"] { background: color-mix(in srgb, var(--filmei-c) 30%, var(--surface)); }
+  .gh-day[data-level="2"] { background: color-mix(in srgb, var(--filmei-c) 52%, var(--surface)); }
+  .gh-day[data-level="3"] { background: color-mix(in srgb, var(--filmei-c) 76%, var(--surface)); }
+  .gh-day[data-level="4"] { background: var(--filmei-c); }
+  .gh-updated { margin-top: 20px; font-family: 'DM Mono', monospace; font-size: 12px; color: var(--muted); }
+
   /* ---- CONTATO ---- */
   .contact-section {
     padding: 0 80px 120px;
@@ -1058,6 +1086,23 @@
   </div>
 </section>
 
+<!-- GITHUB: fica oculto até data/github.json carregar -->
+<section class="about-section" id="github" hidden>
+  <div class="section-label" data-i18n="ghLabel">03 — GitHub activity</div>
+  <div class="about-grid">
+    <dl class="about-card gh-stats">
+      <div class="gh-stat"><dt id="gh-streak-label"></dt><dd id="gh-streak"></dd></div>
+      <div class="gh-stat"><dt data-i18n="ghTotal">contributions in the last 12 months</dt><dd id="gh-total"></dd></div>
+      <div class="gh-stat"><dt data-i18n="ghActive">active days in the last 90</dt><dd id="gh-active"></dd></div>
+    </dl>
+    <div class="about-card">
+      <p class="about-kicker" data-i18n="ghCalendar">Last 16 weeks</p>
+      <div class="gh-calendar" id="gh-calendar" role="img"></div>
+      <p class="gh-updated" id="gh-updated"></p>
+    </div>
+  </div>
+</section>
+
 <!-- CONTATO -->
 <section class="contact-section" id="contato">
   <p class="about-kicker" data-i18n="kickerContact">Contact</p>
@@ -1335,6 +1380,10 @@
     "aboutText": "Desenvolvimento de aplicativos bancários nativos, onde segurança, estabilidade e performance não são negociáveis.\n        Nos projetos pessoais, levo o mesmo cuidado para apps publicados na Google Play, do design à publicação.",
     "stackDI": "Injeção de dependência",
     "stackTests": "Testes unitários",
+    "ghLabel": "03 — Atividade no GitHub",
+    "ghTotal": "contribuições nos últimos 12 meses",
+    "ghActive": "dias ativos nos últimos 90",
+    "ghCalendar": "Últimas 16 semanas",
     "kickerContact": "Contato",
     "contactTitle": "Vamos conversar?",
     "contactText": "Aberto a oportunidades como desenvolvedor mobile e a trocar ideias sobre projetos mobile.",
@@ -1379,6 +1428,47 @@
     i18nAttrEN.set(el, orig);
   });
 
+  // ---- GitHub ----
+  // Dados gerados todo dia pelo GitHub Actions; se falharem, a seção continua oculta.
+  const GH_MIN_STREAK = 7; // abaixo disso, mostra o recorde em vez do streak atual
+  let ghStats = null;
+
+  function renderGithub() {
+    if (!ghStats) return;
+    const pt = document.documentElement.lang === 'pt-BR';
+    const locale = pt ? 'pt-BR' : 'en-US';
+    const byId = id => document.getElementById(id);
+    const showCurrent = ghStats.currentStreak >= GH_MIN_STREAK;
+    const streakLabel = showCurrent
+      ? (pt ? 'dias seguidos contribuindo' : 'consecutive days contributing')
+      : (pt ? 'dias seguidos no recorde do ano' : 'consecutive days, best of the past year');
+
+    byId('gh-streak').textContent = showCurrent ? ghStats.currentStreak : ghStats.longestStreak;
+    byId('gh-streak-label').textContent = streakLabel;
+    byId('gh-total').textContent = ghStats.totalLastYear.toLocaleString(locale);
+    byId('gh-active').textContent = ghStats.activeDays90;
+
+    const calendar = byId('gh-calendar');
+    calendar.setAttribute('aria-label', pt ? 'Calendário de contribuições no GitHub' : 'GitHub contribution calendar');
+    calendar.replaceChildren(...ghStats.days.map(([date, count, level]) => {
+      const cell = document.createElement('span');
+      const day = new Date(date + 'T12:00:00').toLocaleDateString(locale, { day: 'numeric', month: 'short' });
+      cell.className = 'gh-day';
+      cell.dataset.level = level;
+      cell.title = day + ': ' + count + ' ' + (pt ? (count === 1 ? 'contribuição' : 'contribuições') : (count === 1 ? 'contribution' : 'contributions'));
+      return cell;
+    }));
+
+    const updated = new Date(ghStats.updatedAt).toLocaleDateString(locale, { day: 'numeric', month: 'short', year: 'numeric' });
+    byId('gh-updated').textContent = (pt ? 'Atualizado em ' : 'Updated ') + updated;
+    byId('github').hidden = false;
+  }
+
+  fetch('data/github.json')
+    .then(r => { if (!r.ok) throw new Error(r.status); return r.json(); })
+    .then(data => { ghStats = data; renderGithub(); })
+    .catch(() => {});
+
   function setLang(lang) {
     const pt = lang === 'pt';
     document.documentElement.lang = pt ? 'pt-BR' : 'en';
@@ -1394,6 +1484,7 @@
       const img = btn.querySelector('img');
       if (img) btn.setAttribute('aria-label', enlarge + ' — ' + img.alt);
     });
+    renderGithub();
     document.title = pt ? I18N_PT.metaTitle : enMeta.title;
     if (metaDesc) metaDesc.content = pt ? I18N_PT.metaDesc : enMeta.desc;
     document.querySelectorAll('.lang-switch button').forEach(b => b.setAttribute('aria-pressed', String(b.dataset.lang === lang)));
